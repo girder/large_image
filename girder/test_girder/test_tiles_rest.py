@@ -1645,3 +1645,41 @@ def testThumbnailMaintenance(server, admin, fsAssetstore):
     resp = server.request(path='/item/%s/tiles/thumbnails' % itemId, user=admin)
     assert utilities.respStatus(resp) == 200
     assert len(resp.json) == 1
+
+
+@pytest.mark.usefixtures('unbindLargeImage')
+@pytest.mark.plugin('large_image')
+def testDataRecordsAreNotTrusted(server, admin, user, fsAssetstore):
+    from girder_large_image.models.image_item import safePickleLoads
+
+    file = utilities.uploadExternalFile('sample_image.ptif', user, fsAssetstore)
+    itemId = str(file['itemId'])
+    key = '{"bins":13,"imageKey":"histogram"}'
+    # A pickle that calls a function and returns {'histogram': []}
+    record = b"cbuiltins\nrepr\n(S'x'\ntR0(dS'histogram'\n(ls."
+    with pytest.raises(pickle.UnpicklingError, match='builtins.repr'):
+        safePickleLoads(record)
+    # Non-admins cannot add data records
+    resp = server.request(
+        path='/item/%s/tiles/thumbnails' % itemId, method='POST', user=user,
+        params={'key': key, 'thumbnail': False}, body=record,
+        type='application/octet-stream')
+    assert utilities.respStatus(resp) == 403
+    resp = server.request(
+        path='/item/%s/tiles/thumbnails' % itemId, method='POST', user=admin,
+        params={'key': key, 'thumbnail': False}, body=record,
+        type='application/octet-stream')
+    assert utilities.respStatus(resp) == 200
+    # Requesting the histogram does not use the planted record
+    resp = server.request(
+        path='/item/%s/tiles/histogram' % itemId, user=user, params={'bins': 13})
+    assert utilities.respStatus(resp) == 200
+    assert len(resp.json) == 3
+    assert len(resp.json[0]['hist']) == 13
+    # The planted record was replaced with a genuine one
+    ImageItem().cacheSaveDataManagement(None)
+    records = list(File().find({
+        'attachedToId': file['itemId'], 'isLargeImageData': True, 'thumbnailKey': key}))
+    assert len(records) == 1
+    assert records[0]['creatorId'] is None
+    assert len(safePickleLoads(File().open(records[0]).read())['histogram']) == 3
