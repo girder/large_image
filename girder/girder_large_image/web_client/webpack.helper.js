@@ -31,6 +31,7 @@ module.exports = function (config) {
     });
     config.resolve = {
         alias: {
+            'js-yaml$': 'js-yaml/dist/js-yaml.js',
             vue: process.env.NODE_ENV === 'production' ? 'vue/dist/vue.min.js' : 'vue/dist/vue.js'
         }
     };
