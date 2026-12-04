@@ -7,8 +7,17 @@ import ImageViewerWidget from './base';
 // one module instance. Bundle via npm when the build moves past webpack 3.
 const NIIVUE = 'https://cdn.jsdelivr.net/npm/@niivue/niivue@1.0.0-rc.237/+esm';
 const UIKIT = 'https://cdn.jsdelivr.net/npm/@niivue/uikit@1.0.0-rc.241/+esm';
-// eslint-disable-next-line no-new-func
-const importUrl = new Function('url', 'return import(url)');
+
+/* Build the import function on demand rather than at module load to work with
+ * the current test harness. */
+function importUrl(url) {
+    try {
+        // eslint-disable-next-line no-new-func
+        return new Function('url', 'return import(url)')(url);
+    } catch (err) {
+        return $.Deferred().reject(err).promise();
+    }
+}
 
 var NiivueImageViewerWidget = ImageViewerWidget.extend({
     initialize: function (settings) {
@@ -52,6 +61,7 @@ var NiivueImageViewerWidget = ImageViewerWidget.extend({
             this._toggleMinimap(true);
             this._addToolbar();
             this.trigger('g:imageRendered', this);
+            return undefined;
         });
     },
 
