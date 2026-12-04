@@ -1545,12 +1545,17 @@ class TilesItemResource(ItemResource):
                paramType='body', dataType='binary')
         .consumes('application/octet-stream')
         .errorResponse('ID was invalid.')
-        .errorResponse('Read access was denied for the item.', 403),
+        .errorResponse('Write access was denied for the item.', 403)
+        .errorResponse('Only admins can add data records.', 403),
     )
     @access.user(scope=TokenScope.DATA_WRITE)
-    def addTilesThumbnails(self, item, key, mimeType, thumbnail=False, data=None):
+    def addTilesThumbnails(self, item, key, mimeType, thumbnail=True, data=None):
         user = self.getCurrentUser()
         thumbnail = str(thumbnail).lower() != 'false'
+        if thumbnail is False:
+            # Data records are unpickled by the server, so don't accept them
+            # from non-admins.
+            self.requireAdmin(user, 'Only admins can add data records.')
         query = {
             'attachedToType': 'item',
             'attachedToId': item['_id'],
