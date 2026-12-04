@@ -2,6 +2,10 @@
 
 ## 1.37.1
 
+### Improvements
+
+- Add a NiiVue image viewer ([#2167](../../pull/2167))
+
 ### Bug Fixes
 
 - Fix stale annotation access levels in cache key ([#2168](../../pull/2168))
