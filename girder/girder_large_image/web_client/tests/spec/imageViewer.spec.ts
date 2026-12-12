@@ -225,7 +225,7 @@ test.describe('Test the image viewer', () => {
       await expect(shown).toHaveCount(1);
       const select = page.locator('.g-item-image-viewer-select .g-item-info-header select');
       await expect(shown).toHaveId(await select.inputValue());
-      await expect(select.locator('option')).toHaveCount(5);
+      await expect(select.locator('option')).toHaveCount(6);
     });
   });
 
