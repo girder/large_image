@@ -91,3 +91,27 @@ def testGetBandInformation():
     bandInfo = source.getBandInformation(True)
     assert len(bandInfo) == 4
     assert 'mean' in bandInfo[1]
+
+
+def testLibrawMessagesAreFiltered(capfd):
+    pytest.importorskip('rawpy')
+    cachesClear()
+
+    imagePath = datastore.fetch('synthetic_untiled_16.tiff')
+    source = large_image_source_pil.open(imagePath)
+    assert source.sizeX == 1080
+    assert 'Unexpected end of file' not in capfd.readouterr().err
+
+
+def testFilterLibrawMessagesKeepsOtherOutput(capfd):
+    with large_image_source_pil._filterLibrawMessages():
+        os.write(2, b'before\nsome file: Unexpected end of file\n')
+        os.write(2, b'some file: data corrupted at 123\nafter\n')
+    os.write(2, b'restored\n')
+    assert capfd.readouterr().err == 'before\nafter\nrestored\n'
+    with pytest.raises(ValueError, match='expected'), \
+            large_image_source_pil._filterLibrawMessages():
+        msg = 'expected'
+        raise ValueError(msg)
+    os.write(2, b'restored\n')
+    assert capfd.readouterr().err == 'restored\n'

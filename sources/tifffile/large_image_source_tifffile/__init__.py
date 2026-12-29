@@ -18,6 +18,7 @@ from large_image.tilesource import FileTileSource
 
 tifffile = None
 zarr = None
+_byteRangeStoreClass = None
 
 with contextlib.suppress(importlib.metadata.PackageNotFoundError):
     __version__ = importlib.metadata.version(__name__)
@@ -57,6 +58,38 @@ def _lazyImport():
         logging.getLogger('tifffile').addHandler(checkForMissingDataHandler())
     if zarr is None:
         import zarr
+
+
+def _byteRangeStore(store):
+    """
+    Wrap a tifffile zarr store so that it can be asked for part of a chunk.
+    As of zarr 3.5, reading part of an uncompressed chunk only requests the
+    bytes that are needed, but tifffile's stores raise an exception if they are
+    asked for anything except a whole chunk.
+
+    :param store: a store from a tifffile aszarr method.
+    :returns: a store that supports byte ranges.  For zarr 2, which never
+        requests byte ranges, this is the original store.
+    """
+    global _byteRangeStoreClass
+
+    if not hasattr(zarr.storage, 'WrapperStore'):
+        return store
+    if _byteRangeStoreClass is None:
+
+        class ByteRangeStore(zarr.storage.WrapperStore):
+            async def get(self, key, prototype, byte_range=None):
+                value = await self._store.get(key, prototype)
+                if value is None or byte_range is None:
+                    return value
+                if hasattr(byte_range, 'suffix'):
+                    return value[max(0, len(value) - byte_range.suffix):]
+                if hasattr(byte_range, 'offset'):
+                    return value[byte_range.offset:]
+                return value[byte_range.start:byte_range.end]
+
+        _byteRangeStoreClass = ByteRangeStore
+    return _byteRangeStoreClass(store)
 
 
 def et_findall(tag, text):
@@ -657,7 +690,7 @@ class TifffileFileTileSource(FileTileSource, metaclass=LruCacheMetaclass):
             if sidx not in self._zarrcache:
                 if len(self._zarrcache) > 10:
                     self._zarrcache = {}
-                za = zarr.open(series.aszarr(), mode='r')
+                za = zarr.open(_byteRangeStore(series.aszarr()), mode='r')
                 if isinstance(za, zarr.Group):
                     # zarr 3 groups can only be indexed by string keys
                     za = [za[str(idx)] for idx in range(len(series.levels))]
