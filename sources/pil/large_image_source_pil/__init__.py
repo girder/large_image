@@ -19,6 +19,8 @@ import importlib.metadata
 import json
 import math
 import os
+import re
+import tempfile
 import threading
 import warnings
 
@@ -53,6 +55,38 @@ warnings.filterwarnings('ignore', category=UserWarning, module='.*PIL.*')
 # Default to ignoring files with some specific extensions.
 config.ConfigValues.setdefault(
     'source_pil_ignored_names', r'(\.mrxs|\.vsi)$')
+
+_stderrLock = threading.Lock()
+# The messages printed by LibRaw's default data error callback
+_librawMessages = re.compile(
+    rb'^.*: (Unexpected end of file|data corrupted at -?\d+)\r?\n', re.MULTILINE)
+
+
+@contextlib.contextmanager
+def _filterLibrawMessages():
+    """
+    Discard the data error messages that LibRaw prints.
+    """
+    with _stderrLock, contextlib.ExitStack() as stack:
+        try:
+            capture = stack.enter_context(tempfile.TemporaryFile())
+            saved = os.dup(2)
+        except OSError:
+            # There is no stderr or nowhere to capture it
+            capture = None
+        if capture is None:
+            yield
+            return
+        try:
+            os.dup2(capture.fileno(), 2)
+            yield
+        finally:
+            os.dup2(saved, 2)
+            os.close(saved)
+            capture.seek(0)
+            other = _librawMessages.sub(b'', capture.read())
+            if other:
+                os.write(2, other)
 
 
 def getMaxSize(size=None, maxDefault=4096):
@@ -228,7 +262,12 @@ class PILFileTileSource(FileTileSource, metaclass=LruCacheMetaclass):
             import rawpy
 
             with contextlib.redirect_stderr(builtins.open(os.devnull, 'w')):
-                rgb = rawpy.imread(largeImagePath).postprocess()
+                # Files that aren't raw images fail in imread or unpack, so
+                # don't filter stderr during the slower postprocess step.
+                with _filterLibrawMessages():
+                    raw = rawpy.imread(largeImagePath)
+                    raw.unpack()
+                rgb = raw.postprocess()
                 rgb = large_image.tilesource.utilities._imageToNumpy(rgb)[0]
                 if rgb.shape[2] == 2:
                     rgb = rgb[:, :, :1]

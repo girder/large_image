@@ -583,7 +583,7 @@ class EagerIterator:
 
         :returns: None.
         """
-        self.out_dims = (
+        self.out_dims: tuple[int, ...] = (
             self.batch,
             self.slide_dimensions['_tile_size']['height'],
             self.slide_dimensions['_tile_size']['width'],

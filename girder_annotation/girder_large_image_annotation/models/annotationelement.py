@@ -25,7 +25,7 @@ import time
 import bson.codec_options
 import bson.raw_bson
 import pymongo
-from girder_large_image.models.image_item import ImageItem
+from girder_large_image.models.image_item import ImageItem, safePickleLoad
 
 import large_image
 from girder import logger
@@ -388,7 +388,7 @@ class Annotationelement(Model):
                                     break
                                 data.write(chunk)
                         data.seek(0)
-                        element[key] = pickle.load(data)
+                        element[key] = safePickleLoad(data)
                 if region.get('bbox') and 'bbox' in entry:
                     element['_bbox'] = entry['bbox']
                     if 'bbox' not in info:

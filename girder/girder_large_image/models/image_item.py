@@ -39,6 +39,55 @@ from large_image.exceptions import TileGeneralError, TileSourceError
 
 from .. import constants, girder_tilesource
 
+# Cached data records are pickles.  Only these globals may be referenced when
+# loading them; genuine records are histogram results, which contain python
+# containers and scalars plus numpy arrays and scalars.
+_SAFE_PICKLE_GLOBALS = {
+    ('builtins', name) for name in (
+        'bool', 'bytes', 'complex', 'dict', 'float', 'frozenset', 'int',
+        'list', 'set', 'str', 'tuple')
+} | {
+    ('numpy', 'dtype'),
+    ('numpy', 'ndarray'),
+    # numpy 1.x and 2.x module paths
+    ('numpy.core.multiarray', '_reconstruct'),
+    ('numpy.core.multiarray', 'scalar'),
+    ('numpy._core.multiarray', '_reconstruct'),
+    ('numpy._core.multiarray', 'scalar'),
+}
+
+
+class _RestrictedUnpickler(pickle.Unpickler):
+    def find_class(self, module, name):
+        if (module, name) in _SAFE_PICKLE_GLOBALS:
+            return super().find_class(module, name)
+        msg = f'Refusing to unpickle {module}.{name}'
+        raise pickle.UnpicklingError(msg)
+
+
+def safePickleLoad(fptr):
+    """
+    Unpickle data from a file-like object that may have been written by an
+    untrusted party, allowing only the types that cached data records
+    legitimately contain.
+
+    :param fptr: a file-like object with the pickled data.
+    :returns: the unpickled object.
+    :raises pickle.UnpicklingError: if the data references anything else.
+    """
+    return _RestrictedUnpickler(fptr).load()
+
+
+def safePickleLoads(data):
+    """
+    Unpickle bytes that may have been written by an untrusted party.  See
+    safePickleLoad.
+
+    :param data: the pickled bytes.
+    :returns: the unpickled object.
+    """
+    return safePickleLoad(io.BytesIO(data))
+
 
 class ImageItem(Item):
     _cacheSaveDataLock = threading.RLock()
@@ -453,11 +502,18 @@ class ImageItem(Item):
                 contentDisposition = 'inline'
             else:
                 contentDisposition = kwargs['contentDisposition']
-            if pickleCache:
-                data = File().open(existing).read()
-                return pickle.loads(data), 'application/octet-stream'
-            return File().download(existing, contentDisposition=contentDisposition,
-                                   headers=kwargs.get('headers', True))
+            if not pickleCache:
+                return File().download(existing, contentDisposition=contentDisposition,
+                                       headers=kwargs.get('headers', True))
+            try:
+                data = safePickleLoads(File().open(existing).read())
+                return data, 'application/octet-stream'
+            except Exception:
+                # The record is not something we wrote; discard it and
+                # regenerate the data.
+                logger.warning('Discarding unloadable cached data for item %s, key %s',
+                               item['_id'], key)
+                File().remove(existing)
         if checkAndCreate == 'check':
             return False
         return self.getAndCacheImageOrDataRun(
