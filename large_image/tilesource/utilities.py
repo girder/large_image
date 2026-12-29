@@ -817,7 +817,7 @@ def fullAlphaValue(arr: np.ndarray | npt.DTypeLike) -> int:
     if not hasattr(dtype, 'kind'):
         dtype = np.dtype(dtype)
     if cast(np.dtype, dtype).kind == 'u':
-        return np.iinfo(dtype).max
+        return np.iinfo(cast(np.dtype, dtype)).max
     if isinstance(arr, np.ndarray) and cast(np.dtype, dtype).kind == 'f':
         amax = cast(float, np.amax(arr))
         if amax > 1 and amax < 256:

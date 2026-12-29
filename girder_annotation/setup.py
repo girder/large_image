@@ -36,7 +36,7 @@ setup(
     install_requires=[
         'jsonschema>=2.5.1',
         f'girder-large-image{limit_version}',
-        'orjson',
+        'meteorjson[orjson]',
     ],
     extras_require={
         'compute': [
