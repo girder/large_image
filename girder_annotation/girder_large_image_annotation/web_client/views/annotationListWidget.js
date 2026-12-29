@@ -383,11 +383,14 @@ const AnnotationListWidget = View.extend({
 
     _fetchUsers() {
         this.collection.each((model) => {
-            this.users.add({_id: model.get('creatorId')});
-            this.users.add({_id: model.get('updatedId')});
+            // creatorId is null if the user has been deleted
+            _.compact([model.get('creatorId'), model.get('updatedId')]).forEach((id) => {
+                this.users.add({_id: id});
+            });
         });
         $.when.apply($, this.users.map((model) => {
-            return model.fetch();
+            // updatedId can still refer to a deleted user
+            return model.fetch({ignoreError: true});
         })).always(() => {
             this.render();
         });

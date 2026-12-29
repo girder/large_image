@@ -10,6 +10,7 @@
 
 - Fix stale annotation access levels in cache key ([#2168](../../pull/2168))
 - Only load known types from cached data records ([#2172](../../pull/2172))
+- Don't show an error in the annotation list if a creator no longer exists ([#2174](../../pull/2174))
 
 ## 1.37.0
 
