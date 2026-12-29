@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -90,7 +91,7 @@ SourceAndFiles = {
     },
     'vips': {
         'read': r'',
-        'noread': r'(\.(nc|nd2|yml|yaml|json|png|svs|scn|zarr\.db|zarr\.zip)|tcia.*dcm|monochrome1.dcm)$',  # noqa
+        'noread': r'(\.(nc|nd2|yml|yaml|json|png|svs|scn|zarr\.db|zarr\.zip))$',
         'skip': r'\.czi$',
         'skipTiles': r'(sample_image\.ptif|one_layer_missing_tiles|JK-kidney_B-gal_H3_4C_1-500sec\.jp2|extraoverview|synthetic_untiled)',  # noqa
     },
@@ -929,6 +930,44 @@ def testEncodeImageOtherCasesAre8Bit(dtype, shape, encoding):
     image = (np.arange(np.prod(shape), dtype=np.uint32) % 256).astype(dtype).reshape(shape)
     data, _ = tsutilities._encodeImage(image, encoding=encoding)
     assert np.array(PIL.Image.open(io.BytesIO(data))).dtype == np.uint8
+
+
+@pytest.mark.parametrize('kwargs', [
+    {},
+    {'rowsperstrip': 700},
+    {'tile': (256, 256)},
+    {'compression': 'zlib', 'rowsperstrip': 700},
+])
+def testTifffilePartialChunks(tmp_path, kwargs):
+    # zarr 3.5 only asks for part of a chunk if it is uncompressed
+    tifffile = pytest.importorskip('tifffile')
+    large_image_source_tifffile = pytest.importorskip('large_image_source_tifffile')
+
+    image = (np.arange(700 * 600, dtype=np.uint32) * 53 % 65536).astype(
+        np.uint16).reshape((700, 600))
+    imagePath = tmp_path / 'partial.tiff'
+    tifffile.imwrite(imagePath, image, **kwargs)
+    ts = large_image_source_tifffile.open(imagePath)
+    for left, top, width, height in [
+            (0, 0, 600, 700), (100, 50, 200, 150), (599, 699, 1, 1), (10, 300, 500, 1)]:
+        region, _ = ts.getRegion(
+            region={'left': left, 'top': top, 'width': width, 'height': height},
+            format=large_image.constants.TILE_FORMAT_NUMPY)
+        assert np.array_equal(region[:, :, 0], image[top:top + height, left:left + width])
+
+
+@pytest.mark.parametrize('sourceName', ['gdal', 'rasterio'])
+def testBandRangesKeepDtype(sourceName):
+    module = pytest.importorskip(f'large_image_source_{sourceName}')
+    imagePath = datastore.fetch('synthetic_untiled_16.tiff')
+    ts = module.open(imagePath, style={'min': 'min', 'max': 'max'})
+    with warnings.catch_warnings():
+        warnings.simplefilter('error', FutureWarning)
+        ts._scanForMinMax(np.uint16, 0)
+    ranges = ts._bandRanges[0]
+    assert ranges['min'].dtype == ranges['max'].dtype == np.uint16
+    assert ranges['min'][-1] == 0
+    assert ranges['max'][-1] == 65535
 
 
 @pytest.mark.parametrize('tiffCompression', ['raw', 'lzw', 'deflate'])

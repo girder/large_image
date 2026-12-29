@@ -309,15 +309,18 @@ class GDALFileTileSource(GDALBaseFileTileSource, metaclass=LruCacheMetaclass):
                 onlyMinMax=onlyMinMax, **kwargs)
         # Add the maximum range of the data type to the end of the band
         # range list.  This changes autoscaling behavior.  For non-integer
-        # data types, this adds the range [0, 1].
+        # data types, this adds the range [0, 1].  The added values are cast so
+        # that the ranges keep their dtype.
         band_frame = self._bandRanges[frame]
         try:
             # only valid for integer dtypes
             range_max = np.iinfo(band_frame['max'].dtype).max
         except ValueError:
             range_max = 1
-        band_frame['min'] = np.append(band_frame['min'], 0)
-        band_frame['max'] = np.append(band_frame['max'], range_max)
+        band_frame['min'] = np.append(
+            band_frame['min'], band_frame['min'].dtype.type(0))
+        band_frame['max'] = np.append(
+            band_frame['max'], band_frame['max'].dtype.type(range_max))
 
     def _initWithProjection(self, unitsPerPixel=None):
         """

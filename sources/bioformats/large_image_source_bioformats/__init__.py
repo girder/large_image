@@ -95,6 +95,33 @@ _jvmEnvironmentKeys = ('JAVA_TOOL_OPTIONS', '_JAVA_OPTIONS')
 _jvmCollectorArgs = ['-XX:+UseG1GC']
 # Shrink the heap once it is mostly free; these are honored by any collector.
 _jvmHeapArgs = ['-XX:MinHeapFreeRatio=5', '-XX:MaxHeapFreeRatio=10']
+# Bioformats loads native libraries.  As of Java 24, this prints a warning, and
+# a future version will block it, unless it is explicitly allowed.
+_jvmNativeAccessArgs = ['--enable-native-access=ALL-UNNAMED']
+_jvmNativeAccessVersion = 24
+
+
+def _getJavaVersion():
+    """
+    Get the major version of Java that javabridge will use without starting the
+    JVM.
+
+    :returns: the major version or None if it could not be determined.
+    """
+    try:
+        import javabridge.locate
+
+        libjvm = pathlib.Path(javabridge.locate.find_jre_bin_jdk_so()[1])
+        for parent in libjvm.parents:
+            release = parent / 'release'
+            if release.is_file():
+                # Before Java 9, versions are of the form 1.8.0
+                return int(re.search(
+                    r'^JAVA_VERSION="(?:1\.)?(\d+)', release.read_text(),
+                    re.MULTILINE).group(1))
+    except Exception:
+        pass
+    return None
 
 
 def _defaultJvmArgs(logger):
@@ -107,15 +134,22 @@ def _defaultJvmArgs(logger):
     environment (see _jvmEnvironmentKeys) already selects one, only the heap
     options are used.
 
+    If the version of Java needs it, native access is also enabled.  This is
+    not passed to older versions, since the JVM can refuse to start if it is
+    given an option it does not recognize.
+
     :param logger: a logger for reporting what was chosen.
     :returns: a list of JVM options.
     """
+    args = list(_jvmHeapArgs)
+    if (_getJavaVersion() or 0) >= _jvmNativeAccessVersion:
+        args += _jvmNativeAccessArgs
     envopts = ' '.join(os.environ.get(key, '') for key in _jvmEnvironmentKeys)
     if re.search(r'-XX:\+Use\w*GC\b', envopts):
         logger.info('Using the garbage collector from the environment for the '
                     'Bioformats JVM.')
-        return list(_jvmHeapArgs)
-    return _jvmCollectorArgs + _jvmHeapArgs
+        return args
+    return _jvmCollectorArgs + args
 
 
 def _monitor_thread():
