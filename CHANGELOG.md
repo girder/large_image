@@ -7,6 +7,10 @@
 - Add a NiiVue image viewer ([#2167](../../pull/2167))
 - Reduce warnings from numpy, Java, and LibRaw ([#2175](../../pull/2175))
 
+### Changes
+
+- Switched from orjson to meteorjson ([#2176](../../pull/2176))
+
 ### Bug Fixes
 
 - Fix stale annotation access levels in cache key ([#2168](../../pull/2168))
