@@ -1067,11 +1067,6 @@ wrap(ItemListWidget, 'remove', function (remove) {
 });
 
 function sortColumn(evt) {
-    const icon = {
-        up: 'ri-arrow-up-line',
-        down: 'ri-arrow-down-line',
-        none: 'ri-arrow-up-down-line'
-    };
     const header = $(evt.currentTarget);
     const entry = {
         type: header.attr('column_type'),
