@@ -5,12 +5,18 @@
 ### Improvements
 
 - Add a NiiVue image viewer ([#2167](../../pull/2167))
+- Reduce warnings from numpy, Java, and LibRaw ([#2175](../../pull/2175))
+
+### Changes
+
+- Switched from orjson to meteorjson ([#2176](../../pull/2176))
 
 ### Bug Fixes
 
 - Fix stale annotation access levels in cache key ([#2168](../../pull/2168))
 - Only load known types from cached data records ([#2172](../../pull/2172))
 - Don't show an error in the annotation list if a creator no longer exists ([#2174](../../pull/2174))
+- Fix reading uncompressed files with tifffile and zarr 3.5 ([#2175](../../pull/2175))
 
 ## 1.37.0
 
