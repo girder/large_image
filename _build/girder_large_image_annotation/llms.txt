@@ -1,0 +1,17 @@
+# large_image
+
+> Python modules to work with large, multiresolution images.
+
+Kitware, Inc.
+
+## Pages in this subsection
+
+- [girder_large_image_annotation](modules.html.md): &#42; girder_large_image_annotation package
+- [girder_large_image_annotation package](girder_large_image_annotation.html.md): &#42; girder_large_image_annotation.models package
+- [girder_large_image_annotation.models package](girder_large_image_annotation.models.html.md): Bases: AccessControlledModel
+- [girder_large_image_annotation.rest package](girder_large_image_annotation.rest.html.md): Bases: Resource
+- [girder_large_image_annotation.utils package](girder_large_image_annotation.utils.html.md): Bases: object
+
+## Optional
+
+- [Top-level llms.txt](../../llms.txt): Complete documentation index.

@@ -1,0 +1,15 @@
+# large_image
+
+> Python modules to work with large, multiresolution images.
+
+Kitware, Inc.
+
+## Pages in this subsection
+
+- [Using Large Image in Jupyter](large_image_examples.html.md): The large_image library has some convenience features for use in Jupyter Notebooks and Jupyter Lab. ...
+- [Using the Zarr Tile Sink](zarr_sink_example.html.md): The ZarrFileTileSource class has file-writing capabilities; an empty image can be created, image dat...
+- [Large Image Frame Selector in Jupyter](frame_viewer_example.html.md): The large_image library has some convenience features for use in Jupyter Notebooks and Jupyter Lab. ...
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

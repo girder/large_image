@@ -1,0 +1,17 @@
+# large_image
+
+> Python modules to work with large, multiresolution images.
+
+Kitware, Inc.
+
+## Pages in this subsection
+
+- [large_image](modules.html.md): &#42; large_image package
+- [large_image package](large_image.html.md): &#42; large_image.cache_util package
+- [large_image.cache_util package](large_image.cache_util.html.md): Bases: Cache
+- [large_image.tilesource package](large_image.tilesource.html.md): &#42; large_image.tilesource.eager_utils package
+- [large_image.tilesource.eager_utils package](large_image.tilesource.eager_utils.html.md): Share eager iterator callables with worker processes.
+
+## Optional
+
+- [Top-level llms.txt](../../llms.txt): Complete documentation index.

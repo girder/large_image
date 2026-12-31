@@ -1,0 +1,15 @@
+# large_image
+
+> Python modules to work with large, multiresolution images.
+
+Kitware, Inc.
+
+## Pages in this subsection
+
+- [large_image_source_dicom](modules.html.md): &#42; large_image_source_dicom package
+- [large_image_source_dicom package](large_image_source_dicom.html.md): &#42; large_image_source_dicom.assetstore package
+- [large_image_source_dicom.assetstore package](large_image_source_dicom.assetstore.html.md): Bases: AbstractAssetstoreAdapter
+
+## Optional
+
+- [Top-level llms.txt](../../llms.txt): Complete documentation index.

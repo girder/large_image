@@ -1,0 +1,86 @@
+# large_image
+
+> Python modules to work with large, multiresolution images.
+
+Kitware, Inc.
+
+## Pages
+
+- [Large Image](index.html.md): sphinx-quickstart on Tue Dec 31 14:43:10 2019.
+- [Getting Started](getting_started.html.md): The large_image library can be used to read and access different file formats. There are several com...
+- [Tile Source Options](tilesource_options.html.md): Each tile source can have custom options that affect how tiles are generated from that tile source. ...
+- [Configuration Options](config_options.html.md): Some functionality of large_image is controlled through configuration parameters. These can be read ...
+- [Image Conversion](image_conversion.html.md): The large_image library can read a variety of images with the various tile source modules. Some imag...
+- [Image Formats](formats.html.md): Images can generally be read regardless of their name. By default, when opening an image with large&#95;...
+- [Multi Source Schema](multi_source_specification.html.md): A multi-source tile source is used to composite multiple other sources into a
+- [Annotation Schema](annotations.html.md): An annotation consists of a basic structure which includes a free-form
+- [Caching in Large Image](caching.html.md): There are two main caches in large_image in addition to caching done on the operating system level. ...
+- [Jupyter Notebook Examples](notebooks.html.md): These example notebooks demonstrate some basic large-image functionality used in Jupyter Notebooks.
+- [Using Large Image in Jupyter](notebooks/large_image_examples.html.md): The large_image library has some convenience features for use in Jupyter Notebooks and Jupyter Lab. ...
+- [Using the Zarr Tile Sink](notebooks/zarr_sink_example.html.md): The ZarrFileTileSource class has file-writing capabilities; an empty image can be created, image dat...
+- [Large Image Frame Selector in Jupyter](notebooks/frame_viewer_example.html.md): The large_image library has some convenience features for use in Jupyter Notebooks and Jupyter Lab. ...
+- [Developer Guide](development.html.md): To install all packages from source, clone the repository:
+- [Girder Integration](girder_index.html.md): Girder is a free and open source web-based data management platform developed by Kitware. Girder is ...
+- [Girder Configuration Options](girder_config_options.html.md): There are some general plugin settings that affect large_image as a Girder plugin. These settings ca...
+- [Girder Annotation Configuration Options](girder_annotation_config_options.html.md): The large_image annotation plugin adds models to the Girder database for supporting annotating large...
+- [Girder Annotation Access Control](girder_annotation_access.html.md): Annotations have their own access control lists, separate from the item they are attached to.
+- [Caching Large Image in Girder](girder_caching.html.md): Tile sources are opened: when large image files uploaded or imported; when large image files are vie...
+- [DICOMweb Assetstore](dicomweb_assetstore.html.md): The DICOM source also provides a Girder Assetstore plugin for accessing data on DICOMweb servers. Th...
+- [Plottable Data](plottable.html.md): There is a python utility class and some REST endpoints to obtain plottable data related to a large ...
+- [Upgrading from Previous Versions](upgrade.html.md): If you are migrating a Girder 2 instance with Large Image to Girder 3, you need to do a one time dat...
+- [girder_large_image](_build/girder_large_image/modules.html.md): &#42; girder_large_image package
+- [girder_large_image package](_build/girder_large_image/girder_large_image.html.md): &#42; girder_large_image.models package
+- [girder_large_image.models package](_build/girder_large_image/girder_large_image.models.html.md): Bases: Item
+- [girder_large_image.rest package](_build/girder_large_image/girder_large_image.rest.html.md): Bases: Item
+- [girder_large_image_annotation](_build/girder_large_image_annotation/modules.html.md): &#42; girder_large_image_annotation package
+- [girder_large_image_annotation package](_build/girder_large_image_annotation/girder_large_image_annotation.html.md): &#42; girder_large_image_annotation.models package
+- [girder_large_image_annotation.models package](_build/girder_large_image_annotation/girder_large_image_annotation.models.html.md): Bases: AccessControlledModel
+- [girder_large_image_annotation.rest package](_build/girder_large_image_annotation/girder_large_image_annotation.rest.html.md): Bases: Resource
+- [girder_large_image_annotation.utils package](_build/girder_large_image_annotation/girder_large_image_annotation.utils.html.md): Bases: object
+- [API Documentation](api_index.html.md): The following pages are generated from module source code.
+- [large_image](_build/large_image/modules.html.md): &#42; large_image package
+- [large_image package](_build/large_image/large_image.html.md): &#42; large_image.cache_util package
+- [large_image.cache_util package](_build/large_image/large_image.cache_util.html.md): Bases: Cache
+- [large_image.tilesource package](_build/large_image/large_image.tilesource.html.md): &#42; large_image.tilesource.eager_utils package
+- [large_image.tilesource.eager_utils package](_build/large_image/large_image.tilesource.eager_utils.html.md): Share eager iterator callables with worker processes.
+- [large_image_source_bioformats](_build/large_image_source_bioformats/modules.html.md): &#42; large_image_source_bioformats package
+- [large_image_source_bioformats package](_build/large_image_source_bioformats/large_image_source_bioformats.html.md): Bases: BioformatsFileTileSource, GirderTileSource
+- [large_image_source_deepzoom](_build/large_image_source_deepzoom/modules.html.md): &#42; large_image_source_deepzoom package
+- [large_image_source_deepzoom package](_build/large_image_source_deepzoom/large_image_source_deepzoom.html.md): Bases: DeepzoomFileTileSource, GirderTileSource
+- [large_image_source_dicom](_build/large_image_source_dicom/modules.html.md): &#42; large_image_source_dicom package
+- [large_image_source_dicom package](_build/large_image_source_dicom/large_image_source_dicom.html.md): &#42; large_image_source_dicom.assetstore package
+- [large_image_source_dicom.assetstore package](_build/large_image_source_dicom/large_image_source_dicom.assetstore.html.md): Bases: AbstractAssetstoreAdapter
+- [large_image_source_dummy](_build/large_image_source_dummy/modules.html.md): &#42; large_image_source_dummy package
+- [large_image_source_dummy package](_build/large_image_source_dummy/large_image_source_dummy.html.md): Bases: TileSource
+- [large_image_source_gdal](_build/large_image_source_gdal/modules.html.md): &#42; large_image_source_gdal package
+- [large_image_source_gdal package](_build/large_image_source_gdal/large_image_source_gdal.html.md): Bases: GDALFileTileSource, GirderTileSource
+- [large_image_source_mapnik](_build/large_image_source_mapnik/modules.html.md): &#42; large_image_source_mapnik package
+- [large_image_source_mapnik package](_build/large_image_source_mapnik/large_image_source_mapnik.html.md): Bases: MapnikFileTileSource, GDALGirderTileSource
+- [large_image_source_multi](_build/large_image_source_multi/modules.html.md): &#42; large_image_source_multi package
+- [large_image_source_multi package](_build/large_image_source_multi/large_image_source_multi.html.md): Bases: MultiFileTileSource, GirderTileSource
+- [large_image_source_nd2](_build/large_image_source_nd2/modules.html.md): &#42; large_image_source_nd2 package
+- [large_image_source_nd2 package](_build/large_image_source_nd2/large_image_source_nd2.html.md): Bases: ND2FileTileSource, GirderTileSource
+- [large_image_source_ometiff](_build/large_image_source_ometiff/modules.html.md): &#42; large_image_source_ometiff package
+- [large_image_source_ometiff package](_build/large_image_source_ometiff/large_image_source_ometiff.html.md): Bases: OMETiffFileTileSource, GirderTileSource
+- [large_image_source_openjpeg](_build/large_image_source_openjpeg/modules.html.md): &#42; large_image_source_openjpeg package
+- [large_image_source_openjpeg package](_build/large_image_source_openjpeg/large_image_source_openjpeg.html.md): Bases: OpenjpegFileTileSource, GirderTileSource
+- [large_image_source_openslide](_build/large_image_source_openslide/modules.html.md): &#42; large_image_source_openslide package
+- [large_image_source_openslide package](_build/large_image_source_openslide/large_image_source_openslide.html.md): Bases: OpenslideFileTileSource, GirderTileSource
+- [large_image_source_pil](_build/large_image_source_pil/modules.html.md): &#42; large_image_source_pil package
+- [large_image_source_pil package](_build/large_image_source_pil/large_image_source_pil.html.md): Bases: PILFileTileSource, GirderTileSource
+- [large_image_source_rasterio](_build/large_image_source_rasterio/modules.html.md): &#42; large_image_source_rasterio package
+- [large_image_source_rasterio package](_build/large_image_source_rasterio/large_image_source_rasterio.html.md): Bases: RasterioFileTileSource, GirderTileSource
+- [large_image_source_test](_build/large_image_source_test/modules.html.md): &#42; large_image_source_test package
+- [large_image_source_test package](_build/large_image_source_test/large_image_source_test.html.md): Bases: TileSource
+- [large_image_source_tiff](_build/large_image_source_tiff/modules.html.md): &#42; large_image_source_tiff package
+- [large_image_source_tiff package](_build/large_image_source_tiff/large_image_source_tiff.html.md): Bases: IOTiffError
+- [large_image_source_tifffile](_build/large_image_source_tifffile/modules.html.md): &#42; large_image_source_tifffile package
+- [large_image_source_tifffile package](_build/large_image_source_tifffile/large_image_source_tifffile.html.md): Bases: TifffileFileTileSource, GirderTileSource
+- [large_image_source_vips](_build/large_image_source_vips/modules.html.md): &#42; large_image_source_vips package
+- [large_image_source_vips package](_build/large_image_source_vips/large_image_source_vips.html.md): Bases: VipsFileTileSource, GirderTileSource
+- [large_image_source_zarr](_build/large_image_source_zarr/modules.html.md): &#42; large_image_source_zarr package
+- [large_image_source_zarr package](_build/large_image_source_zarr/large_image_source_zarr.html.md): Bases: ZarrFileTileSource, GirderTileSource
+- [large_image_converter](_build/large_image_converter/modules.html.md): &#42; large_image_converter package
+- [large_image_converter package](_build/large_image_converter/large_image_converter.html.md): Adjust options for aperio format.
+- [large_image_tasks](_build/large_image_tasks/modules.html.md): &#42; large_image_tasks package
+- [large_image_tasks package](_build/large_image_tasks/large_image_tasks.html.md): Bases: Handler

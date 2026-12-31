@@ -1,0 +1,67 @@
+# large_image
+
+> Python modules to work with large, multiresolution images.
+
+Kitware, Inc.
+
+## Pages in this subsection
+
+- [girder_large_image](girder_large_image/modules.html.md): &#42; girder_large_image package
+- [girder_large_image package](girder_large_image/girder_large_image.html.md): &#42; girder_large_image.models package
+- [girder_large_image.models package](girder_large_image/girder_large_image.models.html.md): Bases: Item
+- [girder_large_image.rest package](girder_large_image/girder_large_image.rest.html.md): Bases: Item
+- [girder_large_image_annotation](girder_large_image_annotation/modules.html.md): &#42; girder_large_image_annotation package
+- [girder_large_image_annotation package](girder_large_image_annotation/girder_large_image_annotation.html.md): &#42; girder_large_image_annotation.models package
+- [girder_large_image_annotation.models package](girder_large_image_annotation/girder_large_image_annotation.models.html.md): Bases: AccessControlledModel
+- [girder_large_image_annotation.rest package](girder_large_image_annotation/girder_large_image_annotation.rest.html.md): Bases: Resource
+- [girder_large_image_annotation.utils package](girder_large_image_annotation/girder_large_image_annotation.utils.html.md): Bases: object
+- [large_image](large_image/modules.html.md): &#42; large_image package
+- [large_image package](large_image/large_image.html.md): &#42; large_image.cache_util package
+- [large_image.cache_util package](large_image/large_image.cache_util.html.md): Bases: Cache
+- [large_image.tilesource package](large_image/large_image.tilesource.html.md): &#42; large_image.tilesource.eager_utils package
+- [large_image.tilesource.eager_utils package](large_image/large_image.tilesource.eager_utils.html.md): Share eager iterator callables with worker processes.
+- [large_image_source_bioformats](large_image_source_bioformats/modules.html.md): &#42; large_image_source_bioformats package
+- [large_image_source_bioformats package](large_image_source_bioformats/large_image_source_bioformats.html.md): Bases: BioformatsFileTileSource, GirderTileSource
+- [large_image_source_deepzoom](large_image_source_deepzoom/modules.html.md): &#42; large_image_source_deepzoom package
+- [large_image_source_deepzoom package](large_image_source_deepzoom/large_image_source_deepzoom.html.md): Bases: DeepzoomFileTileSource, GirderTileSource
+- [large_image_source_dicom](large_image_source_dicom/modules.html.md): &#42; large_image_source_dicom package
+- [large_image_source_dicom package](large_image_source_dicom/large_image_source_dicom.html.md): &#42; large_image_source_dicom.assetstore package
+- [large_image_source_dicom.assetstore package](large_image_source_dicom/large_image_source_dicom.assetstore.html.md): Bases: AbstractAssetstoreAdapter
+- [large_image_source_dummy](large_image_source_dummy/modules.html.md): &#42; large_image_source_dummy package
+- [large_image_source_dummy package](large_image_source_dummy/large_image_source_dummy.html.md): Bases: TileSource
+- [large_image_source_gdal](large_image_source_gdal/modules.html.md): &#42; large_image_source_gdal package
+- [large_image_source_gdal package](large_image_source_gdal/large_image_source_gdal.html.md): Bases: GDALFileTileSource, GirderTileSource
+- [large_image_source_mapnik](large_image_source_mapnik/modules.html.md): &#42; large_image_source_mapnik package
+- [large_image_source_mapnik package](large_image_source_mapnik/large_image_source_mapnik.html.md): Bases: MapnikFileTileSource, GDALGirderTileSource
+- [large_image_source_multi](large_image_source_multi/modules.html.md): &#42; large_image_source_multi package
+- [large_image_source_multi package](large_image_source_multi/large_image_source_multi.html.md): Bases: MultiFileTileSource, GirderTileSource
+- [large_image_source_nd2](large_image_source_nd2/modules.html.md): &#42; large_image_source_nd2 package
+- [large_image_source_nd2 package](large_image_source_nd2/large_image_source_nd2.html.md): Bases: ND2FileTileSource, GirderTileSource
+- [large_image_source_ometiff](large_image_source_ometiff/modules.html.md): &#42; large_image_source_ometiff package
+- [large_image_source_ometiff package](large_image_source_ometiff/large_image_source_ometiff.html.md): Bases: OMETiffFileTileSource, GirderTileSource
+- [large_image_source_openjpeg](large_image_source_openjpeg/modules.html.md): &#42; large_image_source_openjpeg package
+- [large_image_source_openjpeg package](large_image_source_openjpeg/large_image_source_openjpeg.html.md): Bases: OpenjpegFileTileSource, GirderTileSource
+- [large_image_source_openslide](large_image_source_openslide/modules.html.md): &#42; large_image_source_openslide package
+- [large_image_source_openslide package](large_image_source_openslide/large_image_source_openslide.html.md): Bases: OpenslideFileTileSource, GirderTileSource
+- [large_image_source_pil](large_image_source_pil/modules.html.md): &#42; large_image_source_pil package
+- [large_image_source_pil package](large_image_source_pil/large_image_source_pil.html.md): Bases: PILFileTileSource, GirderTileSource
+- [large_image_source_rasterio](large_image_source_rasterio/modules.html.md): &#42; large_image_source_rasterio package
+- [large_image_source_rasterio package](large_image_source_rasterio/large_image_source_rasterio.html.md): Bases: RasterioFileTileSource, GirderTileSource
+- [large_image_source_test](large_image_source_test/modules.html.md): &#42; large_image_source_test package
+- [large_image_source_test package](large_image_source_test/large_image_source_test.html.md): Bases: TileSource
+- [large_image_source_tiff](large_image_source_tiff/modules.html.md): &#42; large_image_source_tiff package
+- [large_image_source_tiff package](large_image_source_tiff/large_image_source_tiff.html.md): Bases: IOTiffError
+- [large_image_source_tifffile](large_image_source_tifffile/modules.html.md): &#42; large_image_source_tifffile package
+- [large_image_source_tifffile package](large_image_source_tifffile/large_image_source_tifffile.html.md): Bases: TifffileFileTileSource, GirderTileSource
+- [large_image_source_vips](large_image_source_vips/modules.html.md): &#42; large_image_source_vips package
+- [large_image_source_vips package](large_image_source_vips/large_image_source_vips.html.md): Bases: VipsFileTileSource, GirderTileSource
+- [large_image_source_zarr](large_image_source_zarr/modules.html.md): &#42; large_image_source_zarr package
+- [large_image_source_zarr package](large_image_source_zarr/large_image_source_zarr.html.md): Bases: ZarrFileTileSource, GirderTileSource
+- [large_image_converter](large_image_converter/modules.html.md): &#42; large_image_converter package
+- [large_image_converter package](large_image_converter/large_image_converter.html.md): Adjust options for aperio format.
+- [large_image_tasks](large_image_tasks/modules.html.md): &#42; large_image_tasks package
+- [large_image_tasks package](large_image_tasks/large_image_tasks.html.md): Bases: Handler
+
+## Optional
+
+- [Top-level llms.txt](../llms.txt): Complete documentation index.

@@ -1,0 +1,14 @@
+# large_image
+
+> Python modules to work with large, multiresolution images.
+
+Kitware, Inc.
+
+## Pages in this subsection
+
+- [large_image_source_test](modules.html.md): &#42; large_image_source_test package
+- [large_image_source_test package](large_image_source_test.html.md): Bases: TileSource
+
+## Optional
+
+- [Top-level llms.txt](../../llms.txt): Complete documentation index.
