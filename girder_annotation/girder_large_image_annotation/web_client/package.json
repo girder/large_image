@@ -12,8 +12,8 @@
         "url": "https://github.com/girder/large_image.git"
     },
     "peerDependencies": {
-        "@girder/core": "*",
-        "@girder/large_image": "*"
+        "@girder/core": "^3",
+        "@girder/large_image": "^3"
     },
     "dependencies": {
         "tinycolor2": "~1.4.1"
@@ -66,8 +66,8 @@
     "stylusSupremacy.alwaysUseZeroWithoutUnit": true,
     "stylusSupremacy.reduceMarginAndPaddingValues": true,
     "devDependencies": {
-        "@girder/eslint-config": "*",
-        "@girder/pug-lint-config": "*",
+        "@girder/eslint-config": "^3",
+        "@girder/pug-lint-config": "^3",
         "eslint": "^8.20.0",
         "eslint-config-semistandard": "^17.0.0",
         "eslint-config-standard": "^17.0.0",
