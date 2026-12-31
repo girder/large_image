@@ -400,4 +400,73 @@ describe('AnnotationListWidget', function () {
             }, 'all annotations to be removed');
         });
     });
+    describe('Test annotation list widget with a deleted creator', function () {
+        var alerts = [];
+
+        it('create an annotation and delete its creator', function () {
+            var creatorId;
+            var done;
+
+            girder.rest.restRequest({
+                url: 'user',
+                method: 'POST',
+                data: {
+                    login: 'deleted',
+                    email: 'deleted@email.com',
+                    firstName: 'Deleted',
+                    lastName: 'User',
+                    password: 'testpassword',
+                    admin: true
+                }
+            }).then(function (user) {
+                creatorId = user._id;
+                return girder.rest.restRequest({
+                    url: 'user/authentication',
+                    girderToken: null,
+                    headers: {'Girder-Authorization': 'Basic ' + window.btoa('deleted:testpassword')}
+                });
+            }).then(function (resp) {
+                return girder.rest.restRequest({
+                    url: 'annotation?itemId=' + item.id,
+                    method: 'POST',
+                    girderToken: resp.authToken.token,
+                    contentType: 'application/json',
+                    data: JSON.stringify({name: 'orphaned annotation'})
+                });
+            }).then(function (annotation) {
+                expect(annotation.creatorId).toBe(creatorId);
+                return girder.rest.restRequest({url: 'user/' + creatorId, method: 'DELETE'});
+            }).done(function () {
+                done = true;
+            });
+
+            waitsFor(function () {
+                return done;
+            }, 'the creator to be deleted');
+        });
+        it('reload the item page', function () {
+            runs(function () {
+                girder.events.on('g:alert', function (info) {
+                    alerts.push(info.text);
+                });
+                girder.router.navigate('', {trigger: true});
+            });
+            girderTest.waitForLoad();
+            runs(function () {
+                girder.router.navigate('item/' + item.id, {trigger: true});
+            });
+            girderTest.waitForLoad();
+            waitForLargeImageViewer('geojs');
+        });
+        it('check that the annotation is listed without an error', function () {
+            waitsFor(function () {
+                return $('.g-annotation-list .g-annotation-row').length === 1;
+            }, 'annotations list to load');
+            girderTest.waitForLoad();
+            runs(function () {
+                expect(alerts).toEqual([]);
+                expect($('.g-annotation-list .g-annotation-row .g-annotation-entry').eq(0).text()).toBe('orphaned annotation');
+            });
+        });
+    });
 });
