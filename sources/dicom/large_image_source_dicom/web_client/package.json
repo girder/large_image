@@ -2,11 +2,11 @@
     "name": "@girder/dicomweb",
     "version": "1.0.0",
     "peerDependencies": {
-        "@girder/core": "^5.0.0-beta.0"
+        "@girder/core": "^5"
     },
     "devDependencies": {
-        "@girder/eslint-config": "3.0.0-rc1",
-        "@girder/pug-lint-config": "^3.0.0-rc1",
+        "@girder/eslint-config": "^3",
+        "@girder/pug-lint-config": "^3",
         "eslint": "^8.20.0",
         "eslint-config-semistandard": "^17.0.0",
         "eslint-config-standard": "^17.0.0",

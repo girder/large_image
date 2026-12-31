@@ -1,5 +1,11 @@
 # Change Log
 
+## 1.37.2
+
+### Changes
+
+- Pin Girder clients appropriates ([#2179](../../pull/2179))
+
 ## 1.37.1
 
 ### Improvements
